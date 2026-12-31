@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StreamHub</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Stream<span>Hub</span></div>
+    <div id="accounts" class="accounts"></div>
+  </header>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <section id="stats" class="stats" aria-label="Números da live"></section>
+
+  <!-- CHAT + ATIVIDADES -->
+  <section class="live-grid">
+    <div class="panel chat-panel">
+      <div class="panel-head">
+        <h2>Chat</h2>
+        <div id="chat-filters" class="filters" aria-label="Mostrar plataformas"></div>
+      </div>
+      <div id="conn-bar" class="conn-bar"></div>
+      <div id="kick-setup" class="kick-setup" hidden></div>
+      <div class="chat-wrap">
+        <div id="chat-list" class="chat-list"></div>
+        <button type="button" id="chat-more" class="chat-more" hidden>↓ novas mensagens</button>
+      </div>
+      <form id="chat-form" class="chat-form" autocomplete="off">
+        <select id="chat-target" aria-label="Enviar para">
+          <option value="all" title="O TikTok não deixa mandar mensagem por fora">Twitch + Kick</option>
+          <option value="twitch">Twitch</option>
+          <option value="kick">Kick</option>
+        </select>
+        <input id="chat-input" type="text" maxlength="500" placeholder="Mandar mensagem" />
+        <button type="submit" class="primary">Enviar</button>
+      </form>
+      <div id="chat-result" class="result"></div>
+    </div>
+
+    <div class="panel activity-panel">
+      <div class="panel-head">
+        <h2>Atividades</h2>
+        <button type="button" id="activity-clear" class="ghost small">limpar</button>
+      </div>
+      <div id="activity-list" class="activity-list"></div>
+    </div>
+  </section>
+
+  <!-- INFORMAÇÕES DA LIVE -->
+  <details id="info-details" class="panel info-panel" open>
+    <summary><h2>Informações da live</h2></summary>
+
+    <div class="info-body">
+      <div class="segmented" role="tablist">
+        <button type="button" data-mode="unified" role="tab">Igual nas duas</button>
+        <button type="button" data-mode="split" role="tab">Separado</button>
+      </div>
+
+      <div id="unified-form" class="form">
+        <label class="field">
+          <span class="field-label">Título <small id="u-count" class="counter"></small></span>
+          <input id="u-title" type="text" maxlength="140" placeholder="Ranqueada até o diamante | !discord" autocomplete="off" />
+        </label>
+        <div class="field">
+          <span class="field-label">Jogo / categoria</span>
+          <div class="combo" data-combo="unified">
+            <input id="u-game" type="text" placeholder="Digite o nome do jogo" autocomplete="off" />
+            <ul class="suggestions" hidden></ul>
+          </div>
+        </div>
+        <div id="u-resolved" class="resolved"></div>
+        <p id="u-hint" class="hint" hidden></p>
+      </div>
+
+      <div id="split-form" class="form split" hidden></div>
+
+      <div class="apply-row">
+        <div id="apply-to" class="apply-to"></div>
+        <div class="actions">
+          <button type="button" id="btn-reload" class="ghost" title="Puxar o que está na live agora">Recarregar</button>
+          <button type="button" id="btn-apply" class="primary">Atualizar live</button>
+        </div>
+      </div>
+      <div id="result" class="result" aria-live="polite"></div>
+    </div>
+  </details>
+
+  <template id="tpl-split-block">
+    <div class="split-block">
+      <div class="split-head"><span class="badge"></span></div>
+      <label class="field">
+        <span class="field-label">Título <small class="counter"></small></span>
+        <input class="s-title" type="text" autocomplete="off" />
+      </label>
+      <div class="field">
+        <span class="field-label">Jogo / categoria</span>
+        <div class="combo">
+          <input class="s-game" type="text" placeholder="Digite o nome do jogo" autocomplete="off" />
+          <ul class="suggestions" hidden></ul>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script src="/static/app.js"></script>
+  <script src="/static/chat.js"></script>
+</body>
+</html>
